@@ -1,0 +1,9 @@
+<div class="scale">
+  @for (bar of bars(); track $index) {
+    <div [class.filled]="bar.filled" class="scale__bar"></div>
+  }
+</div>
+<div class="edges">
+  <div class="edges__start">{{ start() }}</div>
+  <div class="edges__end">{{ end() }}</div>
+</div>

@@ -1,0 +1,97 @@
+:host {
+  display: flex;
+  position: relative;
+  min-width: 900px;
+  min-height: 160px;
+  gap: 12px;
+}
+
+.summary-pane {
+  width: 170px;
+  padding: 8px;
+  background: var(--light-gray-bg);
+  border-radius: 16px;
+  display: flex;
+  line-height: 1;
+  position: relative;
+
+  &.highlight {
+    background: var(--light-blue);
+
+    .summary-pane{
+      &__card {
+        color: white;
+        background: var(--blue);
+      }
+
+      &__percentage {
+        color: white;
+
+        &-number {
+          color: white;
+        }
+      }
+    }
+  }
+
+  .badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--red-text);
+    border-radius: 30px;
+    color: white;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+  }
+
+  &__card {
+    flex-grow: 1;
+    box-shadow: var(--box-shadow);
+    background: white;
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  &__count {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+
+    &::ng-deep {
+      .suffix {
+        opacity: 0.5;
+        font-weight: 400;
+      }
+    }
+  }
+
+  &__percentage {
+    font-size: 11px;
+    color: var(--gray-text);
+    font-style: italic;
+
+    &-number {
+      font-style: initial;
+      color: var(--mat-sys-primary);
+
+      &.negative {
+        color: var(--red-text);
+      }
+    }
+  }
+}

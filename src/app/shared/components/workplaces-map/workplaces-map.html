@@ -1,0 +1,32 @@
+@if (scriptLoaded()) {
+  <ng-container *appResourceLoader="workPlacesResource; let data = data">
+    <google-map
+      height="100%"
+      width="100%"
+      [options]="mapOptions()"
+      [center]="center"
+      [zoom]="12"
+      (mapInitialized)="onMapInit($event)"
+    >
+      @for (workPlace of data.active; track workPlace.id) {
+        <map-marker [position]="workPlace" [options]="{ icon: markerIcon() }"></map-marker>
+      }
+    </google-map>
+
+    <mat-card class="map-search">
+      <mat-form-field>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput #search/>
+      </mat-form-field>
+
+      <div class="map-search__info">
+        <div class="map-search__info-title">CURRENT ACTIVE WORKPLACES</div>
+        <div class="map-search__info-active">
+          <img src="/workplace-map-pin.svg"/> {{ data.active.length }}
+        </div>
+        <app-count-bar [start]="0" [end]="data.totalCount" [value]="data.active.length" ></app-count-bar>
+      </div>
+    </mat-card>
+  </ng-container>
+}
+

@@ -1,0 +1,8 @@
+<mat-list>
+  @for (item of menuItems; track item.route) {
+    <a mat-list-item routerLinkActive="active" [routerLink]="[item.route]">
+      <mat-icon matListItemIcon >{{ item.icon }}</mat-icon>
+      {{ item.name }}
+    </a>
+  }
+</mat-list>

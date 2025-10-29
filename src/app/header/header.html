@@ -1,0 +1,15 @@
+<div class="logo">
+  <img src="/yox-logo.svg" alt=""/>
+</div>
+<div class="auth-user-company">
+  <ng-container *appResourceLoader="authUserResource; let data = data">
+    <div class="auth-user-company__logo">
+      <img [src]="data.company.logo"/>
+    </div>
+    <div class="auth-user-company__info">
+      <div class="auth-user-company__info-name">{{ data.company.name }}</div>
+      <div class="auth-user-company__info-branch">{{ data.company.branch }}</div>
+    </div>
+    <mat-icon class="auth-user-company__icon" >chevron_right</mat-icon>
+  </ng-container>
+</div>

@@ -1,0 +1,19 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.page {
+  flex-grow: 1;
+  display: flex;
+
+  &__navigation {
+    width: var(--left-side-width);
+  }
+
+  &__content {
+    padding-top: 7px;
+    padding-bottom: 100px;
+  }
+}

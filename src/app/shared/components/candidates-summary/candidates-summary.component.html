@@ -1,0 +1,21 @@
+<ng-container *appResourceLoader="candidatesSummary; loaderCount: 5; let data = data">
+  @for (item of data; track item.period) {
+    <div [class.highlight]="item.new" class="summary-pane">
+      <mat-card class="summary-pane__card">
+        <mat-card-title class="summary-pane__title">{{ summaryLabels[item.period].pane }}</mat-card-title>
+        <div class="summary-pane__bottom">
+          <div [innerHTML]="item.count | numberDisplay" class="summary-pane__count"></div>
+          <div class="summary-pane__percentage">
+            <span [class.negative]="item.previousPeriodPercentage < 0" class="summary-pane__percentage-number" >
+              {{ item.previousPeriodPercentage > 0 ? '+' : '' }}{{ item.previousPeriodPercentage }}%
+            </span>
+            vs {{ summaryLabels[item.period].compare || 'previous period' }}
+          </div>
+        </div>
+        @if(item.new) {
+          <div class="badge">{{ item.new }}</div>
+        }
+      </mat-card>
+    </div>
+  }
+</ng-container>

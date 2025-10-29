@@ -1,1 +1,78 @@
+@use '@angular/material' as mat;
+@use 'mat-table';
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  margin: 0;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  // Variables
+  & {
+    --left-side-width: 500px;
+    --gray-border: rgba(0, 0, 0, 0.1);
+    --gray-text: rgba(0, 0, 0, 0.5);
+    --gray-bg: rgba(0, 0, 0, 0.07);
+    --light-gray-bg: rgba(0, 0, 0, 0.05);
+    --box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
+    --red-text: #FF0000;
+    --blue: #0F72F6;
+    --warn: #FF8002;
+    --light-blue: #1B70E133;
+    --mat-sys-primary: #48AF06;
+
+    --mat-slide-toggle-track-width: 64px;
+    --mat-slide-toggle-selected-with-icon-handle-horizontal-margin: 0 34px;
+    --mat-slide-toggle-selected-pressed-handle-horizontal-margin: 0 34px;
+  }
+}
+
 /* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+mat-select.flat-mat-select {
+  background: var(--light-gray-bg);
+  height: 32px;
+  border-radius: 64px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+
+  .mat-mdc-select-arrow-wrapper {
+    height: auto;
+  }
+
+  .mat-mdc-select-trigger {
+    gap: 20px;
+    padding: 10px 16px;
+  }
+}
+
+.wide-select-panel {
+  min-width: 300px;
+}

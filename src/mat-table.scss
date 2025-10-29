@@ -1,0 +1,50 @@
+.mat-mdc-table {
+  --mat-table-header-headline-color: rgba(0, 0, 0, 0.25);
+  --mat-table-row-item-outline-color: var(--gray-border);
+  --mat-table-header-headline-weight: 400;
+  --mat-table-row-item-container-height: 75px;
+}
+
+.mat-mdc-header-cell {
+  --mat-table-row-item-outline-width: 0;
+}
+
+.mat-mdc-cell {
+  &:first-child {
+    border-left: 1px solid var(--mat-table-row-item-outline-color);
+  }
+
+  &:last-child {
+    border-right: 1px solid var(--mat-table-row-item-outline-color);
+  }
+}
+
+.mat-mdc-row {
+  &:first-child {
+    .mat-mdc-cell {
+      border-top: 1px solid var(--mat-table-row-item-outline-color);
+
+      &:first-child {
+        border-top-left-radius: 16px;
+      }
+
+      &:last-child {
+        border-top-right-radius: 16px;
+      }
+    }
+  }
+
+  &:last-child {
+    .mat-mdc-cell.mdc-data-table__cell {
+      border-bottom: 1px solid var(--mat-table-row-item-outline-color);
+
+      &:first-child {
+        border-bottom-left-radius: 16px;
+      }
+
+      &:last-child {
+        border-bottom-right-radius: 16px;
+      }
+    }
+  }
+}

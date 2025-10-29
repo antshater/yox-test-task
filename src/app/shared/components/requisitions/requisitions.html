@@ -1,0 +1,91 @@
+@if (resource.isLoading()) {
+  <ngx-skeleton-loader [theme]="{height: '40px', marginBottom: '25px', borderRadius: '16px'}" ></ngx-skeleton-loader>
+  <ngx-skeleton-loader [theme]="{height: '56px', borderRadius: '16px'}" ></ngx-skeleton-loader>
+  <ngx-skeleton-loader [count]="4" [theme]="{height: '60px', borderRadius: '16px'}" ></ngx-skeleton-loader>
+} @else if (resource.error()) {
+  <app-resource-loader-error (retry)="retry()"></app-resource-loader-error>
+} @else {
+  <div [formGroup]="formGroup" class="filters">
+    <app-radio-buttons formControlName="status">
+      <app-radio-button value="active">
+        <div class="status-filter-label">
+          Active <span class="status-filter-label__counter">4</span>
+        </div>
+      </app-radio-button>
+      <app-radio-button value="inactive">
+        <div class="status-filter-label">
+          Inactive <span class="status-filter-label__counter">18</span>
+        </div>
+      </app-radio-button>
+    </app-radio-buttons>
+    <div class="filters__right">
+      @for (filter of dropdownFilters; track filter.placeholder) {
+        <mat-select [formControlName]="filter.controlName" class="flat-mat-select" panelClass="wide-select-panel"
+                    [placeholder]="filter.placeholder">
+          <mat-option [value]="null">{{ filter.placeholder }}</mat-option>
+          @for (item of filter.items(); track item) {
+            <mat-option [value]="item">{{ item }}</mat-option>
+          }
+        </mat-select>
+      }
+    </div>
+  </div>
+  @if (filteredData$ | async; as filteredData) {
+    <table mat-table [dataSource]="filteredData">
+      <tr mat-header-row *matHeaderRowDef="tableColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: tableColumns"></tr>
+      <ng-container matColumnDef="active">
+        <th mat-header-cell *matHeaderCellDef>On / Off</th>
+        <td mat-cell *matCellDef="let requisition">
+          <mat-slide-toggle [checked]="requisition.active"></mat-slide-toggle>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef>Role</th>
+        <td mat-cell *matCellDef="let requisition">
+          <div class="role">{{ requisition.role }}</div>
+          <div [class.active]="requisition.active" class="status">
+            {{ requisition.active ? '' : 'Not' }} Delivering Candidates
+          </div>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="workPlace">
+        <th mat-header-cell *matHeaderCellDef>Workplace</th>
+        <td mat-cell *matCellDef="let requisition">
+          <div [class.inactive]="!requisition.active" class="cell">
+            <div class="cell__icon">
+              <mat-icon>location_on</mat-icon>
+            </div>
+            <div>
+              <div class="cell__text workplace">
+                {{ requisition.workPlace.place }}
+              </div>
+              <div class="cell__subtext">
+                {{ requisition.workPlace.location }}
+              </div>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="shifts">
+        <th mat-header-cell *matHeaderCellDef>Shifts</th>
+        <td mat-cell *matCellDef="let requisition">
+          <div [class.inactive]="!requisition.active" class="cell">
+            <div class="cell__icon">
+              <mat-icon>punch_clock</mat-icon>
+            </div>
+            <div class="cell__text-wrapper" >
+              <div class="cell__text">
+                {{ requisition.candidates.active }} active
+              </div>
+              <div class="cell__subtext">
+                from {{ requisition.candidates.available }} available
+              </div>
+            </div>
+            <mat-icon class="navigate-to-requisition" >east</mat-icon>
+          </div>
+        </td>
+      </ng-container>
+    </table>
+  }
+}

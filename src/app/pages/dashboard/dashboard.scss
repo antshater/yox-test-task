@@ -1,0 +1,54 @@
+.greeting {
+  display: flex;
+  gap: 25px;
+  min-width: 450px;
+  min-height: 65px;
+  position: relative;
+  padding-top: 8px;
+  margin-bottom: 40px;
+
+  &__icon {
+    font-size: 32px;
+  }
+
+  &__header {
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 15px;
+  }
+
+  &__name {
+    text-decoration: underline;
+  }
+}
+
+app-candidates-summary {
+  margin-bottom: 95px;
+}
+
+app-requisitions {
+  margin-bottom: 80px;
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  margin-bottom: 22px;
+
+  &__label {
+    font-size: 28px;
+  }
+
+  &__details {
+    font-size: 16px;
+    text-decoration: underline;
+    display: flex;
+    align-items: center;
+
+    mat-icon {
+      margin-left: 15px;
+    }
+  }
+}

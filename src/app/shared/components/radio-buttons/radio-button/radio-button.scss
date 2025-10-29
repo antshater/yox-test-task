@@ -1,0 +1,24 @@
+button {
+  padding: 8px;
+  font-size: 12px;
+
+  &:not(:disabled) {
+    color: var(--mat-sys-on-surface);
+    background-color: white;
+  }
+
+  &:not(.active) {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  --mat-button-protected-container-height: 30px;
+  --mat-button-protected-container-color: transparent;
+  --mat-button-protected-state-layer-color: transparent;
+
+  &::ng-deep {
+    .mat-mdc-button-ripple {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+:host {
+  display: flex;
+  justify-content: center;
+}
+
+mat-list {
+  width: 235px;
+
+  a {
+    border-radius: 64px;
+
+    &:not(:last-child) {
+      margin-bottom: 16px;
+    }
+
+    &:not(.active) {
+      cursor: pointer;
+    }
+
+    &.active, &:hover {
+      background: var(--gray-bg);
+
+      mat-icon {
+        color: black;
+      }
+    }
+
+    &::before {
+      display: none;
+    }
+
+    mat-icon {
+      color: var(--gray-text);
+    }
+  }
+}

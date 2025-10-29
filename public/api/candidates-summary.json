@@ -1,0 +1,28 @@
+[
+  {
+    "period": "today",
+    "count": 14,
+    "previousPeriodPercentage": 15,
+    "new": 4
+  },
+  {
+    "period": "yesterday",
+    "count": 22,
+    "previousPeriodPercentage": 15
+  },
+  {
+    "period": "lastWeek",
+    "count": 231,
+    "previousPeriodPercentage": -21
+  },
+  {
+    "period": "lastMonth",
+    "count": 971,
+    "previousPeriodPercentage": -2
+  },
+  {
+    "period": "allTime",
+    "count": 4200,
+    "previousPeriodPercentage": 0
+  }
+]

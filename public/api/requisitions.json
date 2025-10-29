@@ -1,0 +1,62 @@
+[
+  {
+    "active": true,
+    "role": "Barista",
+    "workPlace": {
+      "place": "Starbucks on Broadway & Bond",
+      "location": "Manhattan, New York City"
+    },
+    "candidates": {
+      "active": 3,
+      "available": 5
+    }
+  },
+  {
+    "active": true,
+    "role": "Barista",
+    "workPlace": {
+      "place": "Starbucks on 14th & Sixth",
+      "location": "Manhattan, New York City"
+    },
+    "candidates": {
+      "active": 3,
+      "available": 5
+    }
+  },
+  {
+    "active": true,
+    "role": "Shift Manager",
+    "workPlace": {
+      "place": "Starbucks on NYU 4th & Washington",
+      "location": "Manhattan, New York City"
+    },
+    "candidates": {
+      "active": 3,
+      "available": 5
+    }
+  },
+  {
+    "active": true,
+    "role": "Cleaner",
+    "workPlace": {
+      "place": "Starbucks on 7th Ave at Grove Street",
+      "location": "Manhattan, New York City"
+    },
+    "candidates": {
+      "active": 1,
+      "available": 5
+    }
+  },
+  {
+    "active": false,
+    "role": "Barista",
+    "workPlace": {
+      "place": "Starbucks on Broadway & Bond",
+      "location": "Manhattan, New York City"
+    },
+    "candidates": {
+      "active": 3,
+      "available": 5
+    }
+  }
+]

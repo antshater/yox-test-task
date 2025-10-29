@@ -1,0 +1,48 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  height: 500px;
+  border: 1px solid var(--gray-border);
+}
+
+.map-search{
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 250px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  --mat-sys-surface-variant: white;
+  --mat-form-field-filled-active-indicator-color: var(--gray-border);
+  --mat-form-field-filled-hover-active-indicator-color: var(--gray-border);
+  --mat-form-field-container-vertical-padding: 10px;
+  --mat-form-field-container-height: 42px;
+
+  &::ng-deep {
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+  }
+
+  &__info {
+    padding: 10px 16px;
+
+    &-title {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--gray-text);
+    }
+
+    &-active {
+      margin: 12px 0 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 500;
+    }
+  }
+}

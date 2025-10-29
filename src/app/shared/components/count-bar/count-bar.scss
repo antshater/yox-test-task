@@ -1,0 +1,29 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+}
+
+.edges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.scale {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 5px;
+
+  &__bar {
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--gray-bg);
+
+    &.filled {
+      background: var(--blue);
+    }
+  }
+}
